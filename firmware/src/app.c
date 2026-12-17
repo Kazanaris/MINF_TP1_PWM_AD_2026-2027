@@ -54,6 +54,7 @@ SUBSTITUTE GOODS, TECHNOLOGY, SERVICES, OR ANY CLAIMS BY THIRD PARTIES
 // *****************************************************************************
 
 #include "app.h"
+#include "Mc32DriverLcd.h"
 
 // *****************************************************************************
 // *****************************************************************************
@@ -123,6 +124,11 @@ void APP_Initialize ( void )
      */
 }
 
+void APP_UpdateState(APP_STATES NewState)
+{
+    appData.state = NewState;
+}
+
 
 /******************************************************************************
   Function:
@@ -141,20 +147,42 @@ void APP_Tasks ( void )
         /* Application's initial state. */
         case APP_STATE_INIT:
         {
-            bool appInitialized = true;
+          
        
         
-            if (appInitialized)
-            {
             
-                appData.state = APP_STATE_SERVICE_TASKS;
-            }
+            
+            //init LCD
+            lcd_init();
+            //Affichage message inital
+            
+            //init AD
+            
+            //eteindre toute les led
+            
+            //appel fonction GPWM_initialize();
+            
+            
+
+            appData.state = APP_STATE_SERVICE_TASKS;
+            
+            
+            break;
+        }
+        
+        case APP_STATE_WAIT:
+        {
+            
+            //aucune action
+            
             break;
         }
 
         case APP_STATE_SERVICE_TASKS:
         {
         
+            appData.state = APP_STATE_WAIT;
+            
             break;
         }
 

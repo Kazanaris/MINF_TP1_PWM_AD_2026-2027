@@ -58,6 +58,7 @@ SUBSTITUTE GOODS, TECHNOLOGY, SERVICES, OR ANY CLAIMS BY THIRD PARTIES
 #include <stdlib.h>
 #include "system_config.h"
 #include "system_definitions.h"
+#include "Mc32DriverAdc.h"
 
 // DOM-IGNORE-BEGIN
 #ifdef __cplusplus  // Provide C++ Compatibility
@@ -89,6 +90,7 @@ typedef enum
 	/* Application's state machine's initial state. */
 	APP_STATE_INIT=0,
 	APP_STATE_SERVICE_TASKS,
+    APP_STATE_WAIT,
 
 	/* TODO: Define states used by the application state machine. */
 
@@ -112,7 +114,7 @@ typedef struct
 {
     /* The application's current state */
     APP_STATES state;
-
+    S_ADCResults adcRes;
     /* TODO: Define any additional data used by the application. */
 
 } APP_DATA;
@@ -196,8 +198,10 @@ void APP_Initialize ( void );
     This routine must be called from SYS_Tasks() routine.
  */
 
-void APP_Tasks( void );
+/*prototypes des fonctions utilisées*/
 
+void APP_Tasks( void );
+void APP_UpdateState (APP_STATES NewState);
 
 #endif /* _APP_H */
 

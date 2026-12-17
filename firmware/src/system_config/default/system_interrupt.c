@@ -62,6 +62,8 @@ SUBSTITUTE GOODS, TECHNOLOGY, SERVICES, OR ANY CLAIMS BY THIRD PARTIES
 #include "system/common/sys_common.h"
 #include "app.h"
 #include "system_definitions.h"
+#include "gestPWM.h"
+#include "bsp.h"
 
 // *****************************************************************************
 // *****************************************************************************
@@ -73,6 +75,26 @@ SUBSTITUTE GOODS, TECHNOLOGY, SERVICES, OR ANY CLAIMS BY THIRD PARTIES
 
 void __ISR(_TIMER_1_VECTOR, ipl4AUTO) IntHandlerDrvTmrInstance0(void)
 {
+    //cycle de 20ms
+    
+    static int trois = 0; //variable compteur 3 secondes
+    
+    
+    if(trois == 149) //si troid = 149 --> 3000ms | 149 car quand la fonction est appelée 20ms c'est deja écoulé.
+    {
+        APP_UpdateState(APP_STATE_SERVICE_TASKS); //on appel la fonction qui met à jour l'état et met en paramètre l'état APP_STATE_SERVICE_TASKS
+    }
+    if(trois <= 149)//si les 3s ne sont pas encore écoulé
+    {
+        trois++; 
+    }
+    if(trois <150)
+    {
+    GPWM_GetSettings(&PWMData); //obtention vitesse et angle
+    GPWM_DispSettings(&PWMData); //affichage
+    GPWM_ExecPWM(&PWMData); //exécution PWM et gestion moteur
+    }
+    
     PLIB_INT_SourceFlagClear(INT_ID_0,INT_SOURCE_TIMER_1);
 }
 void __ISR(_TIMER_2_VECTOR, ipl1AUTO) IntHandlerDrvTmrInstance1(void)
@@ -85,6 +107,10 @@ void __ISR(_TIMER_3_VECTOR, ipl1AUTO) IntHandlerDrvTmrInstance2(void)
 }
 void __ISR(_TIMER_4_VECTOR, ipl4AUTO) IntHandlerDrvTmrInstance3(void)
 {
+    //35us
+    
+    GPWM_ExecPWMSoft(&PWMData);
+    
     PLIB_INT_SourceFlagClear(INT_ID_0,INT_SOURCE_TIMER_4);
 }
  
